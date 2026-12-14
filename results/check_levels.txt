@@ -52,6 +52,70 @@
   40 kHz to 48 kHz       -0.00040   -0.00025   -0.00040   43,830 Hz
 
 ==============================================================================
+176.4 kHz
+==============================================================================
+
+176.4 kHz treble filter alone, against the analog 75 us part   [-0.000000 dB at 1 kHz]
+  region                   lowest    highest      worst   at
+  20 Hz to 50 Hz         -0.00004   -0.00004   -0.00004   20 Hz
+  50 Hz to 200 Hz        -0.00004   -0.00004   -0.00004   50 Hz
+  200 Hz to 1 kHz        -0.00004   -0.00000   -0.00004   200 Hz
+  1 kHz to 5 kHz         +0.00000   +0.00013   +0.00013   5,000 Hz
+  5 kHz to 10 kHz        +0.00008   +0.00013   +0.00013   5,147 Hz
+  10 kHz to 20 kHz       -0.00004   +0.00008   +0.00008   10,002 Hz
+  20 kHz to 30 kHz       -0.00004   +0.00005   +0.00005   29,995 Hz
+  30 kHz to 40 kHz       +0.00005   +0.00013   +0.00013   36,665 Hz
+  40 kHz to 48 kHz       -0.00004   +0.00010   +0.00010   40,008 Hz
+  48 kHz to 50 kHz       -0.00002   +0.00013   +0.00013   49,993 Hz
+  50 kHz to 70 kHz       +0.00013   +0.07917   +0.07917   69,993 Hz
+  70 kHz to 90 kHz       +0.07937   +0.97000   +0.97000   88,199 Hz
+
+176.4 kHz bass filter alone, against the analog 3180 / 318 us part   [+0.000000 dB at 1 kHz]
+  region                   lowest    highest      worst   at
+  20 Hz to 50 Hz         -0.00000   -0.00000   -0.00000   50 Hz
+  50 Hz to 200 Hz        -0.00000   -0.00000   -0.00000   124 Hz
+  200 Hz to 1 kHz        -0.00000   -0.00000   -0.00000   200 Hz
+  1 kHz to 5 kHz         +0.00000   +0.00000   +0.00000   2,326 Hz
+  5 kHz to 10 kHz        -0.00000   +0.00000   -0.00000   10,000 Hz
+  10 kHz to 20 kHz       -0.00000   +0.00000   -0.00000   14,557 Hz
+  20 kHz to 30 kHz       +0.00000   +0.00000   +0.00000   29,995 Hz
+  30 kHz to 40 kHz       +0.00000   +0.00000   +0.00000   40,000 Hz
+  40 kHz to 48 kHz       +0.00000   +0.00000   +0.00000   47,999 Hz
+  48 kHz to 50 kHz       +0.00000   +0.00000   +0.00000   49,993 Hz
+  50 kHz to 70 kHz       +0.00000   +0.00001   +0.00001   69,993 Hz
+  70 kHz to 90 kHz       +0.00001   +0.00005   +0.00005   88,199 Hz
+
+176.4 kHz treble and bass together, against the whole RIAA curve   [+0.000000 dB at 1 kHz]
+  region                   lowest    highest      worst   at
+  20 Hz to 50 Hz         -0.00004   -0.00004   -0.00004   20 Hz
+  50 Hz to 200 Hz        -0.00004   -0.00004   -0.00004   50 Hz
+  200 Hz to 1 kHz        -0.00004   -0.00000   -0.00004   200 Hz
+  1 kHz to 5 kHz         +0.00000   +0.00013   +0.00013   5,000 Hz
+  5 kHz to 10 kHz        +0.00008   +0.00013   +0.00013   5,147 Hz
+  10 kHz to 20 kHz       -0.00004   +0.00008   +0.00008   10,002 Hz
+  20 kHz to 30 kHz       -0.00004   +0.00005   +0.00005   29,995 Hz
+  30 kHz to 40 kHz       +0.00005   +0.00013   +0.00013   36,672 Hz
+  40 kHz to 48 kHz       -0.00004   +0.00010   +0.00010   40,008 Hz
+  48 kHz to 50 kHz       -0.00002   +0.00013   +0.00013   49,993 Hz
+  50 kHz to 70 kHz       +0.00013   +0.07918   +0.07918   69,993 Hz
+  70 kHz to 90 kHz       +0.07939   +0.97005   +0.97005   88,199 Hz
+
+176.4 kHz Ortofon filter, against the bass part with both turnovers doubled   [-0.000000 dB at 1 kHz]
+  region                   lowest    highest      worst   at
+  20 Hz to 50 Hz         -0.00000   -0.00000   -0.00000   20 Hz
+  50 Hz to 200 Hz        -0.00000   +0.00000   +0.00000   200 Hz
+  200 Hz to 1 kHz        +0.00000   +0.00000   +0.00000   301 Hz
+  1 kHz to 5 kHz         -0.00000   -0.00000   -0.00000   3,055 Hz
+  5 kHz to 10 kHz        -0.00000   +0.00000   -0.00000   5,001 Hz
+  10 kHz to 20 kHz       +0.00000   +0.00000   +0.00000   14,860 Hz
+  20 kHz to 30 kHz       +0.00000   +0.00000   +0.00000   29,995 Hz
+  30 kHz to 40 kHz       +0.00000   +0.00000   +0.00000   40,000 Hz
+  40 kHz to 48 kHz       +0.00000   +0.00000   +0.00000   47,999 Hz
+  48 kHz to 50 kHz       +0.00000   +0.00000   +0.00000   49,993 Hz
+  50 kHz to 70 kHz       +0.00000   +0.00003   +0.00003   69,993 Hz
+  70 kHz to 90 kHz       +0.00003   +0.00017   +0.00017   88,199 Hz
+
+==============================================================================
 192 kHz
 ==============================================================================
 
@@ -122,8 +186,9 @@
 ==============================================================================
 Where each treble filter leaves the analog curve
 ==============================================================================
-  96 kHz (Wurcer's published design): off by more than 0.01 dB from 31,110 Hz, 0.05 dB from 35,500 Hz, 0.1 dB from 37,760 Hz
-  192 kHz, chosen (fitted to 50 kHz): off by more than 0.01 dB from 63,760 Hz, 0.05 dB from 72,160 Hz, 0.1 dB from 76,500 Hz
+  96 kHz, in use: off by more than 0.01 dB from 31,110 Hz, 0.05 dB from 35,500 Hz, 0.1 dB from 37,760 Hz
+  176.4 kHz, in use: off by more than 0.01 dB from 60,300 Hz, 0.05 dB from 67,530 Hz, 0.1 dB from 71,330 Hz
+  192 kHz, in use: off by more than 0.01 dB from 63,760 Hz, 0.05 dB from 72,160 Hz, 0.1 dB from 76,500 Hz
   192 kHz, 2025 result file: off by more than 0.01 dB from 46,280 Hz, 0.05 dB from 56,710 Hz, 0.1 dB from 62,430 Hz
   192 kHz, found multi-rate script: off by more than 0.01 dB from 39,340 Hz, 0.05 dB from 50,610 Hz, 0.1 dB from 56,770 Hz
   192 kHz, found generator: off by more than 0.01 dB from 30,870 Hz, 0.05 dB from 42,690 Hz, 0.1 dB from 49,600 Hz
@@ -131,9 +196,9 @@ Where each treble filter leaves the analog curve
 ==============================================================================
 192 kHz treble filters side by side: level error in dB
 ==============================================================================
-      Hz                    chosen          2025 result file   found multi-rate script           found generator
+      Hz                    in use          2025 result file   found multi-rate script           found generator
       20                  -0.00002                  +0.00002                  +0.00000                  -0.00016
-    1000                  +0.00000                  +0.00000                  +0.00000                  +0.00000
+    1000                  -0.00000                  +0.00000                  +0.00000                  +0.00000
    10000                  +0.00004                  -0.00000                  +0.00002                  +0.00008
    20000                  -0.00002                  -0.00005                  +0.00002                  +0.00043
    25000                  -0.00001                  -0.00021                  +0.00030                  +0.00289

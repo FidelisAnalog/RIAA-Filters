@@ -1,0 +1,24 @@
+
+treble, fitted from 20 Hz to 50 kHz: largest gap minus smallest over the range, 0.000173980 dB
+  poles Hz [2121.114725, 89780.103585]  zeros Hz [62265.548764, 113716.965961]
+  b [1.0, 0.39054150757839, 0.017502603296278]
+  a [1.0, -0.69674359551839, -0.21367714774884]
+
+treble, fitted from 20 Hz to 20 kHz (Wurcer's range): largest gap minus smallest over the range, 0.000000065 dB
+  poles Hz [2121.056204, 80166.726687]  zeros Hz [101493.190013, 60857.781059]
+  b [1.0, 0.32786886192751, 0.011573190616436]
+  a [1.0, -0.75101573721819, -0.16335824872374]
+
+bass, fitted from 20 Hz to 20 kHz: largest gap minus smallest over the range, 0.000000007 dB
+  poles Hz [50.048711, 74198.869013]  zeros Hz [500.473988, 74199.21201]
+  b [1.0, -0.84386179944209, -0.13602272367202]
+  a [1.0, -0.85975184994654, -0.13822043129457]
+
+bass with both turnover frequencies doubled (Ortofon), fitted from 20 Hz to 20 kHz: largest gap minus smallest over the range, 0.000000004 dB
+  poles Hz [100.097343, 80359.62949]  zeros Hz [1000.868464, 80361.352434]
+  b [1.0, -0.78761546246153, -0.17114686961317]
+  a [1.0, -0.81909239540313, -0.17671739852529]
+
+  against filters.py's riaa_treble: levels differ by at most 0.0000000 dB from 20 Hz to 50 kHz
+  against filters.py's riaa_bass: levels differ by at most 0.0000000 dB from 20 Hz to 88.1118 kHz
+  against filters.py's ortofon_flokason: levels differ by at most 0.0000000 dB from 20 Hz to 88.1118 kHz

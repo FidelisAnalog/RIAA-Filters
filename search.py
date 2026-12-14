@@ -13,7 +13,7 @@ largest gap smallest" outright, and keeps the best. The method has many answers 
 equally good inside the range; they differ outside it.
 
     python3 search.py            runs every search for 192 kHz and compares with filters.py
-    python3 search.py 96000      the same searches for another rate (compared with nothing)
+    python3 search.py 176400     the same for another rate (compared with filters.py if it has the rate)
 """
 import sys
 import numpy as np
@@ -106,10 +106,11 @@ def against(name, found, kept, rate, analog, top):
 if __name__ == "__main__":
     rate = float(sys.argv[1]) if len(sys.argv) > 1 else 192000.0
     f1, f2 = 1 / (2 * np.pi * T1), 1 / (2 * np.pi * T2)
+    import filters
     known = []
-    if rate == 192000.0:
-        import filters
-        known = [filters.CHOSEN_192K_TREBLE_POLES_HZ + filters.CHOSEN_192K_TREBLE_ZEROS_HZ]
+    if int(rate) in filters.TREBLE_FOUND_AT_HZ:
+        poles, zeros = filters.TREBLE_FOUND_AT_HZ[int(rate)]
+        known = [poles + zeros]
 
     treble_50 = search(rate, analog_treble, treble_starts(rate, known), highest=min(50000.0, rate / 2 * 0.95), count=600)
     show("treble, fitted from 20 Hz to 50 kHz", treble_50)
@@ -120,9 +121,9 @@ if __name__ == "__main__":
     doubled = search(rate, analog_bass_doubled, bass_starts(rate, 2 * f1, 2 * f2))
     show("bass with both turnover frequencies doubled (Ortofon), fitted from 20 Hz to 20 kHz", doubled)
 
-    if rate == 192000.0:
-        kept = filters.FILTERS[192000]
+    if int(rate) in filters.FILTERS:
+        kept = filters.FILTERS[int(rate)]
         print()
-        against("riaa_treble", treble_50, kept["riaa_treble"], rate, analog_treble, 50000.0)
-        against("riaa_bass", bass, kept["riaa_bass"], rate, analog_bass, 96000.0 * 0.999)
-        against("ortofon_flokason", doubled, kept["ortofon_flokason"], rate, analog_bass_doubled, 96000.0 * 0.999)
+        against("riaa_treble", treble_50, kept["riaa_treble"], rate, analog_treble, min(50000.0, rate / 2 * 0.95))
+        against("riaa_bass", bass, kept["riaa_bass"], rate, analog_bass, rate / 2 * 0.999)
+        against("ortofon_flokason", doubled, kept["ortofon_flokason"], rate, analog_bass_doubled, rate / 2 * 0.999)

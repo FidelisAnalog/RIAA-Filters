@@ -31,7 +31,7 @@ def crossings(name, b, a, rate, analog):
 
 if __name__ == "__main__":
     for rate, set_ in FILTERS.items():
-        k = f"{rate // 1000} kHz"
+        k = f"{rate / 1000:g} kHz"
         print("\n" + "=" * 78 + f"\n{k}\n" + "=" * 78)
         bt, at = set_["riaa_treble"]; bb, ab = set_["riaa_bass"]
         table(f"{k} treble filter alone, against the analog 75 us part", bt, at, rate, analog_treble)
@@ -42,13 +42,13 @@ if __name__ == "__main__":
               *set_["ortofon_flokason"], rate, analog_bass_doubled)
 
     print("\n" + "=" * 78 + "\nWhere each treble filter leaves the analog curve\n" + "=" * 78)
-    crossings("96 kHz (Wurcer's published design)", *FILTERS[96000]["riaa_treble"], 96000, analog_treble)
-    crossings("192 kHz, chosen (fitted to 50 kHz)", *FILTERS[192000]["riaa_treble"], 192000, analog_treble)
+    for rate, set_ in FILTERS.items():
+        crossings(f"{rate / 1000:g} kHz, in use", *set_["riaa_treble"], rate, analog_treble)
     for name, (b, a) in OTHER_192K_TREBLE.items():
         crossings(f"192 kHz, {name}", b, a, 192000, analog_treble)
 
     print("\n" + "=" * 78 + "\n192 kHz treble filters side by side: level error in dB\n" + "=" * 78)
-    columns = {"chosen": FILTERS[192000]["riaa_treble"], **OTHER_192K_TREBLE}
+    columns = {"in use": FILTERS[192000]["riaa_treble"], **OTHER_192K_TREBLE}
     print(f"{'Hz':>8}" + "".join(f"{name:>26}" for name in columns))
     for q in (20, 1000, 10000, 20000, 25000, 30000, 35000, 40000, 45000, 48000, 50000, 60000, 70000, 80000, 90000, 95900):
         print(f"{q:>8}" + "".join(f"{level_error(b, a, 192000, analog_treble, np.array([float(q)]))[0]:>+26.5f}" for b, a in columns.values()))

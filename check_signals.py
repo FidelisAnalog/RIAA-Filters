@@ -13,7 +13,7 @@ For each one:
   40 digits         4 seconds of output against the same sum done with 40-digit numbers
 
     python3 check_signals.py            192 kHz
-    python3 check_signals.py 96000      96 kHz
+    python3 check_signals.py 176400     another rate in filters.py
 
 It takes a few minutes and about 3 GB of memory.
 """
@@ -58,7 +58,7 @@ if __name__ == "__main__":
     noise = rng.standard_normal(rate * 60)
     long_run = (rng.integers(-2**23, 2**23, rate * 300, dtype=np.int32) // 4 + 2**20) * 256
     short = rng.standard_normal(rate * 4) + 0.5
-    print(f"{rate // 1000} kHz")
+    print(f"{rate / 1000:g} kHz")
     print(f"{'filter':<28}{'largest pole':>14}{'impulse tail':>14}{'tones':>14}{'there and back':>16}{'5 minutes':>22}{'40 digits':>12}")
     for name, (b0, a0) in FILTERS[rate].items():
         for label, b, a in both_ways(name, b0, a0):

@@ -24,6 +24,20 @@ FILTERS = {
         "xg7001": ([1.00809, -0.9917285],
                   [1.0, -0.9998364]),
     },
+    176400: {
+        # search.py, fitted from 20 Hz to 50 kHz. Added 2026-12-14.
+        "riaa_treble": ([0.07032932075245871, 0.027466518942170618, 0.0012309462006170808],
+                       [1.0, -0.69674359564522, -0.2136771476311]),
+        # search.py, fitted from 20 Hz to 20 kHz
+        "riaa_bass": ([0.9025701334986438, -0.7616444569768529, -0.12277004786350422],
+                     [1.0, -0.85975184994654, -0.13822043129457]),
+        # search.py, fitted from 20 Hz to 20 kHz
+        "ortofon_flokason": ([0.7217379791932038, -0.5684519922583053, -0.12352319581985205],
+                            [1.0, -0.81909239540313, -0.17671739852529]),
+        # the 96 kHz filter's own pole and zero carried to 176.4 kHz (carry_xg7001.py)
+        "xg7001": ([1.0043988058373827, -0.995494256162043],
+                  [1.0, -0.9999109626668163]),
+    },
     192000: {
         # search.py, fitted from 20 Hz to 50 kHz. Chosen 2026-12-14.
         "riaa_treble": ([0.0648684372540555, 0.02445827191073936, 0.0010458330602338172],
@@ -52,6 +66,9 @@ OTHER_192K_TREBLE = {
                        [1.0, -0.6792455115, -0.2366404079]),
 }
 
-# The pole and zero frequencies behind the chosen 192 kHz treble filter, as search.py found them.
-CHOSEN_192K_TREBLE_POLES_HZ = [2121.240818768802, 95298.0451516741]
-CHOSEN_192K_TREBLE_ZEROS_HZ = [67436.78008577552, 120741.06623663173]
+# The pole and zero frequencies behind each treble filter that search.py found: (poles Hz, zeros Hz).
+# search.py starts from these among its other points, so that a rerun shows nothing better is found.
+TREBLE_FOUND_AT_HZ = {
+    176400: ([2121.114725, 89780.10356], [62265.548763, 113716.965919]),
+    192000: ([2121.240818768802, 95298.0451516741], [67436.78008577552, 120741.06623663173]),
+}
