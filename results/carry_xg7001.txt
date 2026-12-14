@@ -1,0 +1,16 @@
+the 96 kHz filter: pole 2.49983 Hz, zero 250.00799 Hz, gain at the top -0.000078 dB,
+  +0.263018 dB at 1 kHz, 40.001 dB at 0 Hz
+carried to 192 kHz:  b = [1.004040690264232, -0.9958596056578715]  a = [1.0, -0.9999181966542432]
+  differs from filters.py's 192 kHz entry by at most 0.0
+
+level against the 96 kHz filter, dB, worst point in each region:
+  region                192 kHz filter   an exact 2.5 / 250 Hz shelf
+  20 Hz to 50 Hz             +0.000006                     -0.000206
+  50 Hz to 200 Hz            +0.000057                     -0.000183
+  200 Hz to 1 kHz            +0.000137                     +0.000244
+  1 kHz to 5 kHz             +0.000145                     +0.000270
+  5 kHz to 10 kHz            +0.000144                     +0.000270
+  10 kHz to 20 kHz           +0.000143                     +0.000269
+  20 kHz to 30 kHz           +0.000137                     +0.000263
+  30 kHz to 40 kHz           +0.000125                     +0.000249
+  40 kHz to 48 kHz           +0.000102                     +0.000226

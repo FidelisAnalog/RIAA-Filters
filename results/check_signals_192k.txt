@@ -1,0 +1,13 @@
+192 kHz
+filter                        largest pole  impulse tail         tones  there and back             5 minutes   40 digits
+riaa_treble                    0.932911126      5.6e-322    1.9e-12 dB         4.7e-15         finite, 1.001     5.4e-15
+riaa_treble inverse            0.327871409       0.0e+00    2.0e-12 dB         2.2e-15         finite, 1.001     6.2e-16
+riaa_bass                      0.998363500      2.3e-321    4.5e-13 dB         3.1e-15         finite, 1.001     1.3e-13
+riaa_bass inverse              0.983754990      1.7e-322    5.2e-13 dB         5.1e-15         finite, 1.000     4.2e-15
+ortofon_flokason               0.996729678      1.3e-321    8.6e-13 dB         3.3e-15         finite, 1.001     2.1e-14
+ortofon_flokason inverse       0.967773880      5.9e-323    8.0e-13 dB         3.8e-15         finite, 1.000     1.3e-15
+xg7001                         0.999918197      1.2e-200    3.4e-13 dB         1.1e-14         finite, 1.016     5.8e-13
+xg7001 inverse                 0.991851840      3.0e-322    4.5e-13 dB         3.1e-14         finite, 1.000     3.3e-15
+int16 stereo in: float64 out, differs from a float64 run by at most 0.0e+00
+int32 stereo in: float64 out, differs from a float64 run by at most 0.0e+00
+float32 stereo in: float64 out, differs from a float64 run by at most 0.0e+00

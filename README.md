@@ -1,0 +1,143 @@
+# RIAA-Filters
+
+Digital filters that copy the RIAA playback curve, for 96 kHz and 192 kHz audio: one for the
+bass part of the curve, one for the treble part, and two record filters built the same way.
+Here are the numbers, the scripts that worked them out, and the checks that show how close
+they are.
+
+Each filter is a pair of lists, `(b, a)`, for `scipy.signal.lfilter(b, a, x)`. Swapping `b`
+and `a` gives the filter's inverse.
+
+## The filters
+
+They are in [`filters.py`](filters.py).
+
+| Filter | What it copies | 96 kHz | 192 kHz |
+|---|---|---|---|
+| `riaa_treble` | The treble part of the curve: 75 microseconds (2122 Hz) | Scott Wurcer's published design | Worked out here with `search.py`, 2026-12-14 |
+| `riaa_bass` | The bass part: 3180 and 318 microseconds (50.05 and 500.5 Hz) | Wurcer's published design | From `found/riaa_192k_optimizer.py`, 2025 |
+| `ortofon_flokason` | The bass part with both turnover frequencies doubled (100.1 Hz and 1001 Hz) | From `found/double_lf_biquad_optimizer.py` | The same script's 192 kHz output |
+| `xg7001` | A bass boost that turns over at 250 Hz and levels off at 2.5 Hz | Not known where the numbers came from | The 96 kHz filter carried over, `carry_xg7001.py` |
+
+Each reads 0 dB at 1 kHz, except `xg7001`, which reads +0.263 dB at 1 kHz and 0 dB at the top.
+
+The bass and the treble filter are each right by themselves, so either can be used alone, as
+its inverse, or both together.
+
+## How the numbers are worked out
+
+The method is Scott Wurcer's, from "Record replay RIAA correction in the digital domain",
+Linear Audio Volume 10 (2015).
+
+A digital filter cannot copy an analog curve exactly. So the filter's numbers are searched
+for: the ones that keep the filter's level closest to the analog curve over a chosen range of
+frequencies. This is what "fitted from 20 Hz to 20 kHz" means below. Outside the range the
+filter is not looked at, and it ends up wherever it ends up.
+
+Wurcer fitted from 20 Hz to 20 kHz. That leaves the treble filter free to drift above 20 kHz.
+The 192 kHz treble filter here was fitted from 20 Hz to 50 kHz, so that it holds across all
+of a test record that sweeps to 50 kHz.
+
+The method has many answers that are equally good inside the range. They differ outside it.
+That is why the found scripts each give a different 192 kHz treble filter (see "What the
+found scripts give").
+
+## How close they are
+
+Level against the analog curve, in dB, each taken against its own level at 1 kHz. The worst
+point in each region. A plus means the filter is above the curve. An inverse is off by the
+same amount the other way.
+
+**Treble** (the same figures hold for treble and bass together, because the bass adds nothing):
+
+| Region | 96 kHz | 192 kHz |
+|---|---|---|
+| 20 Hz to 20 kHz | -0.0002 at 20 kHz | 0.00004 |
+| 20 to 30 kHz | +0.006 at 30 kHz | 0.00003 |
+| 30 to 40 kHz | +0.19 at 40 kHz | 0.00006 |
+| 40 to 48 kHz | +1.04 at 48 kHz | 0.00005 |
+| 48 to 50 kHz | | 0.00006 |
+| 50 to 70 kHz | | +0.034 at 70 kHz |
+| 70 to 90 kHz | | +0.56 at 90 kHz |
+| 90 to 96 kHz | | +1.0 at 96 kHz |
+
+The 96 kHz treble filter is more than 0.01 dB off from 31.1 kHz, 0.05 dB from 35.5 kHz and
+0.1 dB from 37.8 kHz. The 192 kHz one is more than 0.01 dB off from 63.8 kHz, 0.05 dB from
+72.2 kHz and 0.1 dB from 76.5 kHz.
+
+**Bass:** within 0.00014 dB from 20 Hz to 48 kHz at 96 kHz, and within 0.00003 dB from 20 Hz
+to 96 kHz at 192 kHz.
+
+**Ortofon:** within 0.0004 dB at 96 kHz and within 0.0002 dB at 192 kHz, everywhere.
+
+**XG-7001:** the 192 kHz filter is within 0.00015 dB of the 96 kHz one from 20 Hz to 48 kHz.
+
+The full tables are in [`results/check_levels.txt`](results/check_levels.txt).
+
+## The scripts
+
+They need Python 3 with numpy and scipy.
+
+| Script | What it does |
+|---|---|
+| `curves.py` | The analog curves, a digital filter's response, and the level comparison. The others import it. |
+| `filters.py` | The numbers. |
+| `search.py` | Works a filter's numbers out by Wurcer's method. Run as it is, it does every search for 192 kHz again and says how far each lands from `filters.py`. The treble search starts from 62 points; one of them is the chosen answer, so that a rerun shows nothing better is found. |
+| `carry_xg7001.py` | Makes the 192 kHz XG-7001 filter from the 96 kHz one and compares the two. |
+| `check_levels.py` | Level against the analog curve, by region, for every filter at both rates, and the 192 kHz treble filters side by side. |
+| `check_signals.py` | Runs each filter and its inverse on tones, an impulse, noise and a 5-minute signal, and against the same sum done with 40-digit numbers. `check_signals.py 96000` for the 96 kHz ones. |
+
+`results/` holds what each printed on 2026-12-14.
+
+## The found scripts
+
+`found/` holds the scripts and write-ups from 2025 and 2026 that the 192 kHz bass and the
+Ortofon numbers came from. They are as they were
+written then, with small edits to the text of two of them.
+
+| File | What it is |
+|---|---|
+| `riaa_192k_optimizer.py` | Works out a 192 kHz bass and treble filter, fitted from 20 Hz to 20 kHz |
+| `RIAA_192kHz_Biquads.md` | That script's result, written up |
+| `riaa_biquad_optimizer.py` | The same for 96, 192, 384 and 768 kHz, and a single filter for the whole curve |
+| `wurcer_riaa_gen.py` | A later generator for any rate |
+| `RIAA_Biquad_Methodology-2.md` | A write-up of the method |
+| `double_lf_biquad_optimizer.py` | Works out the doubled-turnover (Ortofon) filter for 96, 192 and 384 kHz |
+
+Each draws a picture and then waits for its window to be closed. To run one without that:
+
+```bash
+MPLBACKEND=Agg python3 found/riaa_192k_optimizer.py
+```
+
+### What the found scripts give
+
+Run again on 2026-12-14:
+
+- `riaa_192k_optimizer.py` gives the numbers in `RIAA_192kHz_Biquads.md` again, digit for
+  digit. Its bass filter is the one in `filters.py`, scaled to 0 dB at 1 kHz. Its treble
+  filter is good and was not chosen: it is 0.014 dB off at 48 kHz and 0.019 dB at 50 kHz.
+- `riaa_biquad_optimizer.py` and `wurcer_riaa_gen.py` each give a different 192 kHz treble
+  filter. Up to 20 kHz all three are within 0.0005 dB of the curve. At 50 kHz they are off by
+  0.046 dB and 0.104 dB.
+- `riaa_biquad_optimizer.py` gives Wurcer's published single 192 kHz filter (his Table a-1)
+  again to five digits or better.
+- `double_lf_biquad_optimizer.py` gives the 96 kHz Ortofon numbers again, digit for digit.
+- `search.py`, written without those scripts, lands on the same bass turnover frequencies to
+  eight digits (50.048713 Hz and 500.47605 Hz) and the same doubled ones (100.09736 Hz and
+  1000.8850 Hz).
+
+A note on `RIAA_Biquad_Methodology-2.md`: it says the 96 kHz numbers match Wurcer's published
+ones. They do, with one thing to know. In the article's table for 96 kHz (Table b-2), the
+RIAA row's pole and zero frequencies are the 96 kHz design, but the coefficients and the gain
+printed beside them are those frequencies worked out at 48 kHz. The 96 kHz numbers in
+`filters.py` are the frequencies worked out at 96 kHz.
+
+## Not here
+
+Wurcer's article and his Python library are not in this repository.
+
+## Not known
+
+Where the 96 kHz `xg7001` numbers came from, and what curve they were meant to copy. Read as
+a filter they are a plain bass boost: 250 Hz, leveling off at 2.5 Hz, 40 dB at the bottom.
