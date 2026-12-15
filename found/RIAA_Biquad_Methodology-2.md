@@ -355,10 +355,6 @@ b = [1.0, -0.57552742, -0.37960478]
 
 **Important**: Appendix 1b coefficients are for **recording** (pre-emphasis). For playback, swap a↔b when calling freqz/lfilter.
 
-### 7.3 192 kHz Anomaly
-
-Wurcer's published 192 kHz single biquad coefficients produce ~21 mdB error, not the expected ~0.7 mdB. This appears to be a transcription or calculation error in the original publication. Our independently generated coefficients achieve the correct 0.67 mdB.
-
 ---
 
 ## 8. Choosing Single vs Dual Biquad
@@ -479,19 +475,11 @@ Output includes error metrics and Wurcer coefficient differences.
 
 6. **Phase follows magnitude**: Optimize for magnitude; phase error will be acceptable if magnitude error is small.
 
-7. **Verify everything**: Wurcer's 192 kHz single biquad coefficients contain an error. Always verify against the analog prototype.
-
 ---
 
 ## References
 
 1. Wurcer, S. (2015). "Record replay RIAA correction in the digital domain." *Linear Audio*, Volume 10.
-
-2. RIAA Engineering Standards Committee (1954). "Dimensional Standards for Disc Phonograph Records."
-
-3. Orban, R. (1970s). Phono preamplifier designs with passive RIAA networks.
-
-4. Lipshitz, S. & Vanderkooy, J. "Digital Audio Filtering" — analysis of bilinear transform limitations.
 
 ---
 

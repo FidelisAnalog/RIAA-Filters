@@ -157,3 +157,16 @@ Wurcer's article and his Python library are not in this repository.
 
 Where the 96 kHz `xg7001` numbers came from, and what curve they were meant to copy. Read as
 a filter they are a plain bass boost: 250 Hz, leveling off at 2.5 Hz, 40 dB at the bottom.
+
+## License
+
+This project's own code and documentation are licensed under the Common Public Attribution
+License 1.0 (CPAL-1.0). See the [LICENSE](LICENSE) file for details.
+
+That license does not extend to the work of others. The filter design method and the published
+coefficients credited here to Scott Wurcer come from his article "Record replay RIAA correction
+in the digital domain", Linear Audio Volume 10 (2015). The article, its tables and all other
+third-party material referred to in this repository remain the property of their respective
+owners, and no rights in them are granted here. Product, record and company names, Ortofon and
+Denon's XG-7001 among them, are the property of their respective owners and are used only to
+identify the records the filters are for.
