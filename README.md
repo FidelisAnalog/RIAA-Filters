@@ -109,8 +109,8 @@ They need Python 3 with numpy and scipy.
 
 `found/` holds the scripts and write-ups from 2025 and 2026 that the 192 kHz bass and the
 Ortofon numbers came from. They are as they were
-written then, apart from edits to their text and corrections to the published numbers that
-two of them list.
+written then, apart from small edits to the text of one and corrected published numbers in
+another.
 
 | File | What it is |
 |---|---|
@@ -118,7 +118,6 @@ two of them list.
 | `RIAA_192kHz_Biquads.md` | That script's result, written up |
 | `riaa_biquad_optimizer.py` | The same for 96, 192, 384 and 768 kHz, and a single filter for the whole curve |
 | `wurcer_riaa_gen.py` | A later generator for any rate |
-| `RIAA_Biquad_Methodology-2.md` | A write-up of the method |
 | `double_lf_biquad_optimizer.py` | Works out the doubled-turnover (Ortofon) filter for 96, 192 and 384 kHz |
 
 Each draws a picture and then waits for its window to be closed. To run one without that:
@@ -144,9 +143,8 @@ Run again on 2026-12-14:
   eight digits (50.048713 Hz and 500.47605 Hz) and the same doubled ones (100.09736 Hz and
   1000.8850 Hz).
 
-A note on `RIAA_Biquad_Methodology-2.md`: it says the 96 kHz numbers match Wurcer's published
-ones. They do, with one thing to know. In the article's tables (b-2 for the treble, b-3 for
-the bass), the RIAA row's pole and zero frequencies give the 96 kHz design, but the
+A note on Wurcer's published 96 kHz numbers. In the article's tables (b-2 for the treble, b-3
+for the bass), the RIAA row's pole and zero frequencies give the 96 kHz design, but the
 coefficients and the gain printed beside them are those frequencies worked out at 48 kHz. The
 96 kHz numbers in `filters.py` are the frequencies worked out at 96 kHz.
 
