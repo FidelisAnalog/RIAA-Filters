@@ -3,17 +3,17 @@
 96 kHz
 ==============================================================================
 
-96 kHz treble filter alone, against the analog 75 us part   [-0.000000 dB at 1 kHz]
+96 kHz treble filter alone, against the analog 75 us part   [+0.000000 dB at 1 kHz]
   region                   lowest    highest      worst   at
-  20 Hz to 50 Hz         +0.00004   +0.00004   +0.00004   20 Hz
-  50 Hz to 200 Hz        +0.00004   +0.00004   +0.00004   50 Hz
-  200 Hz to 1 kHz        +0.00000   +0.00004   +0.00004   200 Hz
-  1 kHz to 5 kHz         -0.00017   -0.00000   -0.00017   4,999 Hz
-  5 kHz to 10 kHz        -0.00022   -0.00017   -0.00022   9,999 Hz
-  10 kHz to 20 kHz       -0.00023   -0.00020   -0.00023   19,997 Hz
-  20 kHz to 30 kHz       -0.00024   +0.00615   +0.00615   29,996 Hz
-  30 kHz to 40 kHz       +0.00617   +0.18549   +0.18549   39,999 Hz
-  40 kHz to 48 kHz       +0.18587   +1.04459   +1.04459   48,000 Hz
+  20 Hz to 50 Hz         -0.00096   -0.00096   -0.00096   20 Hz
+  50 Hz to 200 Hz        -0.00096   -0.00092   -0.00096   50 Hz
+  200 Hz to 1 kHz        -0.00092   -0.00000   -0.00092   200 Hz
+  1 kHz to 5 kHz         +0.00000   +0.00279   +0.00279   4,658 Hz
+  5 kHz to 10 kHz        +0.00115   +0.00278   +0.00278   5,000 Hz
+  10 kHz to 20 kHz       -0.00096   +0.00115   +0.00115   10,001 Hz
+  20 kHz to 30 kHz       -0.00065   +0.00279   +0.00279   29,441 Hz
+  30 kHz to 40 kHz       -0.00096   +0.00276   +0.00276   30,002 Hz
+  40 kHz to 48 kHz       -0.00098   +0.04335   +0.04335   48,000 Hz
 
 96 kHz bass filter alone, against the analog 3180 / 318 us part   [-0.000000 dB at 1 kHz]
   region                   lowest    highest      worst   at
@@ -29,15 +29,15 @@
 
 96 kHz treble and bass together, against the whole RIAA curve   [-0.000000 dB at 1 kHz]
   region                   lowest    highest      worst   at
-  20 Hz to 50 Hz         +0.00001   +0.00010   +0.00010   50 Hz
-  50 Hz to 200 Hz        +0.00010   +0.00017   +0.00017   158 Hz
-  200 Hz to 1 kHz        +0.00000   +0.00017   +0.00017   200 Hz
-  1 kHz to 5 kHz         -0.00021   -0.00000   -0.00021   4,999 Hz
-  5 kHz to 10 kHz        -0.00026   -0.00021   -0.00026   9,999 Hz
-  10 kHz to 20 kHz       -0.00027   -0.00024   -0.00027   19,997 Hz
-  20 kHz to 30 kHz       -0.00028   +0.00609   +0.00609   29,996 Hz
-  30 kHz to 40 kHz       +0.00611   +0.18537   +0.18537   39,999 Hz
-  40 kHz to 48 kHz       +0.18575   +1.04450   +1.04450   48,000 Hz
+  20 Hz to 50 Hz         -0.00099   -0.00090   -0.00099   20 Hz
+  50 Hz to 200 Hz        -0.00090   -0.00078   -0.00090   50 Hz
+  200 Hz to 1 kHz        -0.00078   -0.00000   -0.00078   200 Hz
+  1 kHz to 5 kHz         +0.00000   +0.00275   +0.00275   4,654 Hz
+  5 kHz to 10 kHz        +0.00111   +0.00273   +0.00273   5,000 Hz
+  10 kHz to 20 kHz       -0.00101   +0.00111   +0.00111   10,001 Hz
+  20 kHz to 30 kHz       -0.00069   +0.00273   +0.00273   29,418 Hz
+  30 kHz to 40 kHz       -0.00107   +0.00270   +0.00270   30,002 Hz
+  40 kHz to 48 kHz       -0.00109   +0.04326   +0.04326   48,000 Hz
 
 96 kHz Ortofon filter, against the bass part with both turnovers doubled   [-0.000000 dB at 1 kHz]
   region                   lowest    highest      worst   at
@@ -186,7 +186,7 @@
 ==============================================================================
 Where each treble filter leaves the analog curve
 ==============================================================================
-  96 kHz, in use: off by more than 0.01 dB from 31,110 Hz, 0.05 dB from 35,500 Hz, 0.1 dB from 37,760 Hz
+  96 kHz, in use: off by more than 0.01 dB from 47,740 Hz, 0.05 dB from never, 0.1 dB from never
   176.4 kHz, in use: off by more than 0.01 dB from 60,300 Hz, 0.05 dB from 67,530 Hz, 0.1 dB from 71,330 Hz
   192 kHz, in use: off by more than 0.01 dB from 63,760 Hz, 0.05 dB from 72,160 Hz, 0.1 dB from 76,500 Hz
   192 kHz, 2025 result file: off by more than 0.01 dB from 46,280 Hz, 0.05 dB from 56,710 Hz, 0.1 dB from 62,430 Hz

@@ -1,0 +1,20 @@
+
+treble, four poles and four zeros, fitted from 20 Hz to 47.6 kHz: largest gap minus smallest over the range, 0.003752320 dB
+  poles Hz [2120.006583, 186458.013331, 55732.146929, 827993.387297]  zeros Hz [848892.681628, 34978.366396, 68335.531171, 202506.276546]
+  b [1.0, 2.1177396528899, 1.4620946601532, 0.35154249450597, 0.017689470854352]
+  a [1.0, 1.0686921603119, -0.53955647707961, -0.8042083325641, -0.169405336862]
+  against filters.py's riaa_treble: levels differ by at most 0.0000000 dB from 20 Hz to 47.6 kHz
+
+treble, two poles and two zeros, fitted from 20 Hz to 47.6 kHz (not used): largest gap minus smallest over the range, 0.121635391 dB
+  poles Hz [2156.480032, 139091.183842]  zeros Hz [39805.28931, 166994.781944]
+  b [1.0, 0.82206283150843, 0.090767696251354]
+  a [1.0, -0.22840944095962, -0.5554097126491]
+
+Level against the analog 75 us part, each taken against its own level at 1 kHz: the worst point in each region
+
+  region                               four and four, in use             two and two, same range     20 kHz fit (Wurcer's published)
+  20 Hz to 20 kHz                    +0.00279 dB at 4,657 Hz             +0.09447 dB at 6,079 Hz            -0.00023 dB at 20,000 Hz
+  20 to 30 kHz                      +0.00279 dB at 29,438 Hz            -0.02718 dB at 26,309 Hz            +0.00616 dB at 30,000 Hz
+  30 to 40 kHz                      +0.00276 dB at 30,000 Hz            +0.09448 dB at 39,756 Hz            +0.18552 dB at 40,000 Hz
+  40 to 47.6 kHz                    +0.00279 dB at 46,594 Hz            +0.09447 dB at 47,600 Hz            +0.97408 dB at 47,600 Hz
+  47.6 to 48 kHz                    +0.04335 dB at 48,000 Hz            +0.15888 dB at 48,000 Hz            +1.04459 dB at 48,000 Hz

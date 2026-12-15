@@ -42,12 +42,13 @@ def tone_level(b, a, f0, rate):
 
 def with_40_digits(b, a, x):
     getcontext().prec = 40
-    b = [Decimal(repr(float(v))) for v in b] + [Decimal(0)] * (3 - len(b))
-    a = [Decimal(repr(float(v))) for v in a] + [Decimal(0)] * (3 - len(a))
-    y = []; x1 = x2 = y1 = y2 = Decimal(0)
+    n = max(len(b), len(a), 3)          # 3 numbers in each list, or 5 for the longer 96 kHz treble filter
+    b = [Decimal(repr(float(v))) for v in b] + [Decimal(0)] * (n - len(b))
+    a = [Decimal(repr(float(v))) for v in a] + [Decimal(0)] * (n - len(a))
+    y = []; xs = [Decimal(0)] * (n - 1); ys = [Decimal(0)] * (n - 1)     # the last inputs and outputs, newest first
     for xn in (Decimal(repr(float(v))) for v in x):
-        yn = (b[0] * xn + b[1] * x1 + b[2] * x2 - a[1] * y1 - a[2] * y2) / a[0]
-        y.append(yn); x2, x1, y2, y1 = x1, xn, y1, yn
+        yn = (b[0] * xn + sum(bk * xk for bk, xk in zip(b[1:], xs)) - sum(ak * yk for ak, yk in zip(a[1:], ys))) / a[0]
+        y.append(yn); xs = [xn] + xs[:-1]; ys = [yn] + ys[:-1]
     return np.array([float(v) for v in y])
 
 

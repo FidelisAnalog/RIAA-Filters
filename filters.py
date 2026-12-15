@@ -7,13 +7,19 @@ a swapped.
 
 OTHER_192K_TREBLE are 192 kHz treble filters that were worked out and not chosen, kept so
 that check_levels.py can show them side by side.
+
+TREBLE_96K_20KHZ_FIT is the 96 kHz treble filter fitted from 20 Hz to 20 kHz: Wurcer's
+published design, in use before the longer one. search_longer.py shows the two side by side.
 """
 
 FILTERS = {
     96000: {
-        # Wurcer's published 96 kHz design (Linear Audio 10, Table b-2), fitted from 20 Hz to 20 kHz
-        "riaa_treble": ([0.125497963890536, 0.0458786797031512, 0.0018820452752401],
-                       [1.0, -0.66168391, -0.18158841]),
+        # search_longer.py: four poles and four zeros, so five numbers in each list, fitted from
+        # 20 Hz to 47.6 kHz. Added 2026-12-14. The 20 kHz fit is TREBLE_96K_20KHZ_FIT, below.
+        "riaa_treble": ([0.1240729521187305, 0.2627542105600484, 0.1814064007739998,
+                        0.04361691509391463, 0.002194784870810572],
+                       [1.0, 1.068692160368992, -0.5395564770449256,
+                        -0.8042083326076942, -0.1694053368876787]),
         # Wurcer's published 96 kHz design (Table b-3)
         "riaa_bass": ([0.908612614639649, -0.522931473883012, -0.344913691685509],
                      [1.0, -0.60450091, -0.39094593]),
@@ -66,9 +72,19 @@ OTHER_192K_TREBLE = {
                        [1.0, -0.6792455115, -0.2366404079]),
 }
 
+# The 96 kHz treble filter fitted from 20 Hz to 20 kHz: Wurcer's published design (Linear Audio 10, Table b-2)
+TREBLE_96K_20KHZ_FIT = ([0.125497963890536, 0.0458786797031512, 0.0018820452752401],
+                        [1.0, -0.66168391, -0.18158841])
+
 # The pole and zero frequencies behind each treble filter that search.py found: (poles Hz, zeros Hz).
 # search.py starts from these among its other points, so that a rerun shows nothing better is found.
 TREBLE_FOUND_AT_HZ = {
     176400: ([2121.114725, 89780.10356], [62265.548763, 113716.965919]),
     192000: ([2121.240818768802, 95298.0451516741], [67436.78008577552, 120741.06623663173]),
+}
+
+# The same for the longer treble filter that search_longer.py found: (poles Hz, zeros Hz).
+TREBLE_LONGER_FOUND_AT_HZ = {
+    96000: ([2120.006582837804, 186458.0133440221, 55732.14693384434, 827993.387349632],
+            [848892.681681217, 34978.36639655016, 68335.53117605261, 202506.27655799838]),
 }
