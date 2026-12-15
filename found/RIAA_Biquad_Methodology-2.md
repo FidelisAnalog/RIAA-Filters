@@ -161,7 +161,7 @@ For **single biquad playback**, use `scipy.signal.freqz(a, b)` or `lfilter(a, b,
 - `a` = numerator coefficients (contains the transfer function zeros)
 - `b` = denominator coefficients (contains the transfer function poles)
 
-This matches Wurcer's published convention where his 'a' row is the feedforward path.
+The article names them the other way around: its `a` is the denominator (poles) and its `b` the numerator (zeros).
 
 ---
 
@@ -187,10 +187,10 @@ H_hc(f) = 1 / √(1 + (2πf·τ₃)²)
 ```
 
 For playback, this section needs:
-- **Zeros**: One at ~2122 Hz (creates the rolloff), one auxiliary
-- **Poles**: Two auxiliary (both above audio band)
+- **Poles**: One at ~2122 Hz (creates the rolloff), one auxiliary
+- **Zeros**: Two auxiliary (both above the audio band)
 
-The zeros at 2122 Hz and auxiliary create the treble cut. The auxiliary poles flatten the response at low frequencies.
+The pole at 2122 Hz creates the treble cut. The auxiliary pole and zeros keep the response on the analog curve up to the top of the band.
 
 ### 4.3 Low-Shelf Section Structure
 
@@ -200,8 +200,8 @@ H_ls(f) = √[(1 + (2πf·τ₂)²) / (1 + (2πf·τ₁)²)]
 ```
 
 For playback:
-- **Zeros**: One at ~50 Hz (RIAA), one auxiliary  
-- **Poles**: One at ~500 Hz (RIAA), one auxiliary
+- **Poles**: One at ~50 Hz (RIAA), one auxiliary
+- **Zeros**: One at ~500 Hz (RIAA), one auxiliary
 
 ### 4.4 Dual Biquad Results
 
@@ -218,9 +218,9 @@ At 96 kHz, the dual biquad achieves **0.02 mdB** — a 500× improvement over th
 
 **Critical difference from single biquad**: For dual biquad playback, use `freqz(b, a)` or `lfilter(b, a, x)` for each section.
 
-This is because Wurcer's Appendix 1b publishes dual biquad coefficients for **recording** (pre-emphasis). To get playback, you must invert each section by swapping numerator and denominator.
+This is the article's own convention: `a` is the denominator and `b` the numerator, and its coefficients are for playback. The single-biquad lists in this document have the two names swapped.
 
-The script handles this internally — the output coefficients are ready for playback use with `freqz(b, a)`.
+The script's output coefficients are ready for playback use with `freqz(b, a)`.
 
 ---
 
@@ -291,8 +291,8 @@ a = poly(z_zeros)  # Numerator (zeros of H)
 b = poly(z_poles)  # Denominator (poles of H)
 
 # For dual biquad playback: H = b(z)/a(z) per section
-b = poly(z_poles)  # Numerator (poles become zeros after inversion)
-a = poly(z_zeros)  # Denominator (zeros become poles after inversion)
+b = poly(z_zeros)  # Numerator (zeros of H)
+a = poly(z_poles)  # Denominator (poles of H)
 ```
 
 ### 6.3 Optimization Algorithm
@@ -325,19 +325,23 @@ Note the sign convention: feedback coefficients are subtracted.
 
 ## 7. Wurcer's Published Coefficients
 
-### 7.1 Single Biquad (from main article)
+### 7.1 Single Biquad (from Appendix 1a, Table a-1)
+
+Here `a` is the numerator and `b` the denominator, as in section 3.5. The article names them the other way around.
 
 **96 kHz:**
 ```
-a = [1.0, -0.8535323, -0.1104603]
-b = [1.0, -1.866634,   0.8670602]
+a = [1.0, -0.85352776, -0.11046426]
+b = [1.0, -1.866632,    0.86705829]
 ```
 
 **192 kHz:**
 ```
-a = [1.0, -0.8796912, -0.1023703]
-b = [1.0, -1.931263,   0.9313725]
+a = [1.0, -0.87968338, -0.10237808]
+b = [1.0, -1.93126252,  0.93137234]
 ```
+
+Keep all the digits: rounding the 192 kHz `b` list to seven digits puts the filter 0.036 dB off at 20 Hz.
 
 ### 7.2 Dual Biquad (from Appendix 1b)
 
@@ -353,7 +357,7 @@ a = [1.0, -0.60450091, -0.39094593]
 b = [1.0, -0.57552742, -0.37960478]
 ```
 
-**Important**: Appendix 1b coefficients are for **recording** (pre-emphasis). For playback, swap a↔b when calling freqz/lfilter.
+**Important**: these are the article's RIAA pole and zero frequencies (Tables b-2 and b-3) worked out at 96 kHz. The coefficients printed beside them are for 48 kHz. They are for playback as they stand: `lfilter(b, a, x)`.
 
 ---
 
@@ -471,7 +475,7 @@ Output includes error metrics and Wurcer coefficient differences.
 
 4. **Sample rate matters**: At 96 kHz, you're fighting bilinear transform warping. At 384+ kHz, the problem essentially disappears.
 
-5. **Coefficient conventions differ**: Single biquad uses `freqz(a, b)`; dual biquad uses `freqz(b, a)`. This reflects that Wurcer published dual coefficients for recording, requiring inversion for playback.
+5. **Coefficient naming differs**: in this document the single biquad uses `freqz(a, b)` and the dual biquad `freqz(b, a)`. The article uses `b` over `a` for both, for playback.
 
 6. **Phase follows magnitude**: Optimize for magnitude; phase error will be acceptable if magnitude error is small.
 

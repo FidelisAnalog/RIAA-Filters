@@ -62,7 +62,7 @@ same amount the other way.
 
 | Region | 96 kHz | 176.4 kHz | 192 kHz |
 |---|---|---|---|
-| 20 Hz to 20 kHz | +0.0028 at 4.7 kHz | 0.00013 | 0.00004 |
+| 20 Hz to 20 kHz | +0.0028 at 4.7 kHz | 0.00013 | 0.00006 |
 | 20 to 30 kHz | +0.0028 at 29.4 kHz | 0.00005 | 0.00003 |
 | 30 to 40 kHz | +0.0028 at 30 kHz | 0.00013 | 0.00006 |
 | 40 to 48 kHz | +0.043 at 48 kHz (0.0028 up to 47.6 kHz) | 0.00010 | 0.00005 |
@@ -109,7 +109,8 @@ They need Python 3 with numpy and scipy.
 
 `found/` holds the scripts and write-ups from 2025 and 2026 that the 192 kHz bass and the
 Ortofon numbers came from. They are as they were
-written then, with small edits to the text of two of them.
+written then, apart from edits to their text and corrections to the published numbers that
+two of them list.
 
 | File | What it is |
 |---|---|
@@ -144,10 +145,10 @@ Run again on 2026-12-14:
   1000.8850 Hz).
 
 A note on `RIAA_Biquad_Methodology-2.md`: it says the 96 kHz numbers match Wurcer's published
-ones. They do, with one thing to know. In the article's table for 96 kHz (Table b-2), the
-RIAA row's pole and zero frequencies are the 96 kHz design, but the coefficients and the gain
-printed beside them are those frequencies worked out at 48 kHz. The 96 kHz numbers in
-`filters.py` are the frequencies worked out at 96 kHz.
+ones. They do, with one thing to know. In the article's tables (b-2 for the treble, b-3 for
+the bass), the RIAA row's pole and zero frequencies give the 96 kHz design, but the
+coefficients and the gain printed beside them are those frequencies worked out at 48 kHz. The
+96 kHz numbers in `filters.py` are the frequencies worked out at 96 kHz.
 
 ## Not here
 
