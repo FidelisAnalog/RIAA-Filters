@@ -1,0 +1,27 @@
+
+96 kHz: the largest gap from the boost, 20 Hz to 47.6 kHz, is 0.001299 dB
+  poles: a pair at 13.32189 Hz, Q 0.58928; a pair at 13.15748 Hz, Q 2.10248
+  zeros: 0 Hz; 249.86969 Hz; a pair at 8.71771 Hz
+  b [1.00736676397299, -1.998392737795315, 0.9910259738223247]
+  a [1.0, -1.998520710661795, 0.9985214703370754]
+  b [1.0, -1.999999674446752, 0.9999999999999996]
+  a [1.0, -1.999589753203521, 0.9995904946390967]
+  against filters.py's xg7001: levels differ by at most 0.0000000 dB from 20 Hz up, and 0.00000 dB from 4 to 20 Hz (leaving out 0.1 Hz each side of the pair of zeros)
+
+176.4 kHz: the largest gap from the boost, 20 Hz to 50.0 kHz, is 0.001299 dB
+  poles: a pair at 13.32190 Hz, Q 0.58928; a pair at 13.15748 Hz, Q 2.10248
+  zeros: 0 Hz; 249.86968 Hz; a pair at 8.71771 Hz
+  b [1.004075044889288, -1.999253313235092, 0.9951782683458041]
+  a [1.0, -1.999194861618325, 0.9991950866894314]
+  b [1.0, -1.999999903579951, 1.0]
+  a [1.0, -1.999776899531511, 0.9997771191451329]
+  against filters.py's xg7001: levels differ by at most 0.0000000 dB from 20 Hz up, and 0.00000 dB from 4 to 20 Hz (leaving out 0.1 Hz each side of the pair of zeros)
+
+192 kHz: the largest gap from the boost, 20 Hz to 50.0 kHz, is 0.001299 dB
+  poles: a pair at 13.32190 Hz, Q 0.58928; a pair at 13.15748 Hz, Q 2.10248
+  zeros: 0 Hz; 249.86968 Hz; a pair at 8.71771 Hz
+  b [1.003755538467396, -1.999336822070524, 0.9955812836031277]
+  a [1.0, -1.999260271717299, 0.9992604617063879]
+  b [1.0, -1.999999918611686, 1.0]
+  a [1.0, -1.99979504098393, 0.9997952263618101]
+  against filters.py's xg7001: levels differ by at most 0.0000000 dB from 20 Hz up, and 0.00000 dB from 4 to 20 Hz (leaving out 0.1 Hz each side of the pair of zeros)

@@ -6,7 +6,8 @@ Here are the numbers, the scripts that worked them out, and the checks that show
 they are.
 
 Each filter is a pair of lists, `(b, a)`, for `scipy.signal.lfilter(b, a, x)`. Swapping `b`
-and `a` gives the filter's inverse.
+and `a` gives the filter's inverse. The exception is `xg7001`: it is two such pairs, to be run
+one after the other, and it has no inverse.
 
 ## The filters
 
@@ -17,11 +18,12 @@ They are in [`filters.py`](filters.py).
 | `riaa_treble` | The treble part of the curve: 75 microseconds (2122 Hz) | `search_longer.py` | `search.py` | `search.py` |
 | `riaa_bass` | The bass part: 3180 and 318 microseconds (50.05 and 500.5 Hz) | Wurcer's published design | `search.py` | `found/riaa_192k_optimizer.py`, 2025 |
 | `ortofon_flokason` | The bass part with both turnover frequencies doubled (100.1 Hz and 1001 Hz) | `found/double_lf_biquad_optimizer.py` | `search.py` | `found/double_lf_biquad_optimizer.py` |
-| `xg7001` | A bass boost that turns over at 250 Hz and levels off at 2.5 Hz | Not known where the numbers came from | `carry_xg7001.py`, from the 96 kHz one | `carry_xg7001.py`, from the 96 kHz one |
+| `xg7001` | The XG-7001's bass boost from 20 Hz up, with the rumble below 20 Hz taken out | `search_xg7001.py` | `search_xg7001.py` | `search_xg7001.py` |
 
-The `search.py` and `search_longer.py` ones were worked out on 2026-12-14.
+The `search.py` and `search_longer.py` ones were worked out on 2026-12-14, and the
+`search_xg7001.py` ones on 2026-12-16.
 
-Each reads 0 dB at 1 kHz, except `xg7001`, which reads +0.263 dB at 1 kHz and 0 dB at the top.
+Each reads 0 dB at 1 kHz, except `xg7001`, which reads +0.264 dB at 1 kHz and 0 dB at the top.
 
 The bass and the treble filter are each right by themselves, so either can be used alone, as
 its inverse, or both together.
@@ -47,6 +49,25 @@ what a 96 kHz file is plotted to (47.6 kHz). Wurcer's published one, fitted from
 four zeros, five numbers in each list, fitted from 20 Hz to 47.6 kHz by `search_longer.py`.
 The 20 kHz fit, Wurcer's published 96 kHz treble filter, is kept in `filters.py` as
 `TREBLE_96K_20KHZ_FIT`.
+
+### The XG-7001 filter
+
+The record needs a bass boost that turns over at 250 Hz. The filter in use before was that
+boost alone, first-order, leveling off at 2.5 Hz (`XG7001_FIRST_ORDER_96K` in `filters.py`,
+courtesy of [@stereoplay](https://www.audiosciencereview.com/forum/index.php?members/37644/) on
+Audio Science Review). The record starts at 20 Hz, but the boost goes on rising below that, so
+it raises the turntable's rumble too: 5 Hz comes out 11 dB higher than 20 Hz.
+
+The filter here is worked out by the same method, with that boost as the curve to copy from
+20 Hz up, and one requirement added: from 4.5 to 9.5 Hz, where the rumble is, it must be at
+least 25 dB below the boost. A deeper cut costs accuracy above 20 Hz and makes the filter
+slower to settle when the record's tone starts.
+
+It has four poles and four zeros, held as two filters of three numbers in each list. They
+cannot be multiplied out into one: the poles are so close to 1 that a single pair of lists does
+not hold them in double precision.
+
+### More than one answer
 
 The method has many answers that are equally good inside the range. They differ outside it.
 That is why the found scripts each give a different 192 kHz treble filter (see "What the
@@ -84,8 +105,13 @@ at 176.4 kHz, and within 0.00003 dB up to 96 kHz at 192 kHz.
 
 **Ortofon:** within 0.0004 dB at 96 kHz and within 0.0002 dB at 176.4 and 192 kHz, everywhere.
 
-**XG-7001:** the 176.4 and 192 kHz filters are within 0.00015 dB of the 96 kHz one from 20 Hz
-to 48 kHz.
+**XG-7001:** within 0.0013 dB of the record's bass boost from 20 Hz to the top, at every rate.
+Below 20 Hz, the same at every rate to within 0.001 dB:
+
+| | 5 Hz | 7 Hz | 9 Hz | 12 Hz | 15 Hz | 18 Hz | 20 Hz |
+|---|---|---|---|---|---|---|---|
+| The boost alone | +33.012 | +30.539 | +28.557 | +26.201 | +24.334 | +22.793 | +21.899 |
+| `xg7001` | +6.920 | +4.916 | -6.689 | +19.345 | +23.657 | +22.756 | +21.897 |
 
 The full tables are in [`results/check_levels.txt`](results/check_levels.txt).
 
@@ -99,11 +125,12 @@ They need Python 3 with numpy and scipy.
 | `filters.py` | The numbers. |
 | `search.py` | Works a filter's numbers out by Wurcer's method. Run as it is, it does every search for 192 kHz again and says how far each lands from `filters.py`; `search.py 176400` does the same for 176.4 kHz. The treble search starts from 62 points; one of them is the chosen answer, so that a rerun shows nothing better is found. |
 | `search_longer.py` | Works out the 96 kHz treble filter, which has four poles and four zeros, by the same method. Run as it is, it does that search again, says how far it lands from `filters.py`, and shows it beside a two-and-two filter over the same range and beside the 20 kHz fit, Wurcer's published one. |
-| `carry_xg7001.py` | Makes the 176.4 and 192 kHz XG-7001 filters from the 96 kHz one and compares each with it. |
-| `check_levels.py` | Level against the analog curve, by region, for every filter at every rate, and the 192 kHz treble filters side by side. |
-| `check_signals.py` | Runs each filter and its inverse on tones, an impulse, noise and a 5-minute signal, and against the same sum done with 40-digit numbers. `check_signals.py 176400` or `96000` for the other rates. |
+| `search_xg7001.py` | Works out the XG-7001 filter at every rate by the same method, with the rumble below 20 Hz held down, and says how far each lands from `filters.py`. |
+| `check_levels.py` | Level against the curve it copies, by region, for every filter at every rate, and the 192 kHz treble filters side by side. |
+| `check_signals.py` | Runs each filter, and its inverse where it has one, on tones, an impulse, noise and a 5-minute signal, and against the same sum done with 40-digit numbers. `check_signals.py 176400` or `96000` for the other rates. |
 
-`results/` holds what each printed on 2026-12-14.
+`results/` holds what each printed: the XG-7001 ones and the checks on 2026-12-16, the rest on
+2026-12-14.
 
 ## The found scripts
 
@@ -154,8 +181,7 @@ Wurcer's article and his Python library are not in this repository.
 
 ## Not known
 
-Where the 96 kHz `xg7001` numbers came from, and what curve they were meant to copy. Read as
-a filter they are a plain bass boost: 250 Hz, leveling off at 2.5 Hz, 40 dB at the bottom.
+How the XG-7001's bass boost, the curve `xg7001` copies, was worked out.
 
 ## License
 

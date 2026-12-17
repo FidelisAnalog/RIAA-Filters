@@ -1,15 +1,19 @@
 """
-The filters, as numbers. Each is (b, a) for scipy.signal.lfilter(b, a, x).
+The filters, as numbers. Each is (b, a) for scipy.signal.lfilter(b, a, x), except the XG-7001
+one, which is a list of two such pairs, to be run one after the other.
 
 FILTERS[rate][name] are the ones in use: each reads 0 dB at 1 kHz, except the XG-7001 one,
-which reads +0.263 dB at 1 kHz and 0 dB at the top. An inverse is the same filter with b and
-a swapped.
+which reads +0.264 dB at 1 kHz and 0 dB at the top. An inverse is the same filter with b and
+a swapped. The XG-7001 one has no inverse, because it takes 0 Hz and 8.72 Hz out completely.
 
 OTHER_192K_TREBLE are 192 kHz treble filters that were worked out and not chosen, kept so
 that check_levels.py can show them side by side.
 
 TREBLE_96K_20KHZ_FIT is the 96 kHz treble filter fitted from 20 Hz to 20 kHz: Wurcer's
 published design, in use before the longer one. search_longer.py shows the two side by side.
+
+XG7001_FIRST_ORDER_96K is the record's bass boost alone, at 96 kHz: the filter in use before
+search_xg7001.py's, and the curve that script copies from 20 Hz up.
 """
 
 FILTERS = {
@@ -26,9 +30,12 @@ FILTERS = {
         # bass with both turnover frequencies doubled; from found/double_lf_biquad_optimizer.py
         "ortofon_flokason": ([0.73137993061956, -0.3906379707182, -0.27569578143734],
                             [1.0, -0.59106473412185, -0.39977762693709]),
-        # a bass boost that turns over at 250 Hz and levels off at 2.5 Hz; where the numbers came from is not known
-        "xg7001": ([1.00809, -0.9917285],
-                  [1.0, -0.9998364]),
+        # search_xg7001.py: two filters, run one after the other. The boost XG7001_FIRST_ORDER_96K from
+        # 20 Hz up, with the rumble below it at least 25 dB down. Added 2026-12-16.
+        "xg7001": [([1.007366763971963, -1.9983927377932664, 0.9910259738213035],
+                    [1.0, -1.998520710661794, 0.9985214703370738]),
+                   ([1.0, -1.9999996744467519, 1.0],
+                    [1.0, -1.9995897532035234, 0.9995904946390993])],
     },
     176400: {
         # search.py, fitted from 20 Hz to 50 kHz. Added 2026-12-14.
@@ -40,9 +47,11 @@ FILTERS = {
         # search.py, fitted from 20 Hz to 20 kHz
         "ortofon_flokason": ([0.7217379791932038, -0.5684519922583053, -0.12352319581985205],
                             [1.0, -0.81909239540313, -0.17671739852529]),
-        # the 96 kHz filter's own pole and zero carried to 176.4 kHz (carry_xg7001.py)
-        "xg7001": ([1.0043988058373827, -0.995494256162043],
-                  [1.0, -0.9999109626668163]),
+        # search_xg7001.py: two filters, run one after the other. Added 2026-12-16.
+        "xg7001": [([1.0040750448882627, -1.999253313233045, 0.9951782683447823],
+                    [1.0, -1.9991948616183244, 0.9991950866894307]),
+                   ([1.0, -1.9999999035799514, 1.0],
+                    [1.0, -1.9997768995315128, 0.9997771191451345])],
     },
     192000: {
         # search.py, fitted from 20 Hz to 50 kHz. Chosen 2026-12-14.
@@ -54,9 +63,11 @@ FILTERS = {
         # found/double_lf_biquad_optimizer.py, its 192 kHz output
         "ortofon_flokason": ([0.7207990347280596, -0.38849216527059066, -0.29911791882441646],
                             [1.0, -0.56795182743937, -0.42737560868134]),
-        # the 96 kHz filter's own pole and zero carried to 192 kHz (carry_xg7001.py)
-        "xg7001": ([1.0040406902642318, -0.9958596056578715],
-                  [1.0, -0.9999181966542432]),
+        # search_xg7001.py: two filters, run one after the other. Added 2026-12-16.
+        "xg7001": [([1.0037555384663568, -1.9993368220684478, 0.9955812836020909],
+                    [1.0, -1.9992602717172985, 0.999260461706387]),
+                   ([1.0, -1.9999999186116861, 1.0],
+                    [1.0, -1.9997950409839318, 0.9997952263618116])],
     },
 }
 
@@ -75,6 +86,11 @@ OTHER_192K_TREBLE = {
 # The 96 kHz treble filter fitted from 20 Hz to 20 kHz: Wurcer's published design (Linear Audio 10, Table b-2)
 TREBLE_96K_20KHZ_FIT = ([0.125497963890536, 0.0458786797031512, 0.0018820452752401],
                         [1.0, -0.66168391, -0.18158841])
+
+# The XG-7001's bass boost alone, at 96 kHz: turns over at 250 Hz, levels off at 2.5 Hz. Courtesy of
+# @stereoplay on Audio Science Review: https://www.audiosciencereview.com/forum/index.php?members/37644/
+XG7001_FIRST_ORDER_96K = ([1.00809, -0.9917285],
+                          [1.0, -0.9998364])
 
 # The pole and zero frequencies behind each treble filter that search.py found: (poles Hz, zeros Hz).
 # search.py starts from these among its other points, so that a rerun shows nothing better is found.

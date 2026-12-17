@@ -12,6 +12,9 @@ For each one:
                     spread is from the second minute on
   40 digits         4 seconds of output against the same sum done with 40-digit numbers
 
+The XG-7001 filter is two filters run one after the other, and is checked as that. It has no
+inverse, so it has no "there and back".
+
     python3 check_signals.py            192 kHz
     python3 check_signals.py 176400     another rate in filters.py
 
@@ -25,31 +28,48 @@ from curves import digital, dB
 from filters import FILTERS
 
 
-def both_ways(name, b, a):
-    b, a = np.array(b, float), np.array(a, float)
-    yield name, b, a
-    yield name + " inverse", a / b[0], b / b[0]
+def as_list(entry):
+    """A filter as a list of (b, a) to be run one after the other: one for all but the XG-7001."""
+    return entry if isinstance(entry, list) else [entry]
 
 
-def tone_level(b, a, f0, rate):
+def both_ways(name, filters):
+    """The filter, and its inverse when it is a single (b, a)."""
+    filters = [(np.array(b, float), np.array(a, float)) for b, a in filters]
+    yield name, filters
+    if len(filters) == 1:
+        b, a = filters[0]
+        yield name + " inverse", [(a / b[0], b / b[0])]
+
+
+def run(filters, x):
+    for b, a in filters:
+        x = lfilter(b, a, x, axis=0)
+    return x
+
+
+def tone_level(filters, f0, rate):
     n = int(rate * 3); t = np.arange(n) / rate
-    y = lfilter(b, a, np.sin(2 * np.pi * f0 * t))
+    y = run(filters, np.sin(2 * np.pi * f0 * t))
     last = slice(int(rate * 2), n)
     parts = np.column_stack([np.sin(2 * np.pi * f0 * t[last]), np.cos(2 * np.pi * f0 * t[last])])
     c, *_ = np.linalg.lstsq(parts, y[last], rcond=None)
     return 20 * np.log10(np.hypot(*c))
 
 
-def with_40_digits(b, a, x):
+def with_40_digits(filters, x):
     getcontext().prec = 40
-    n = max(len(b), len(a), 3)          # 3 numbers in each list, or 5 for the longer 96 kHz treble filter
-    b = [Decimal(repr(float(v))) for v in b] + [Decimal(0)] * (n - len(b))
-    a = [Decimal(repr(float(v))) for v in a] + [Decimal(0)] * (n - len(a))
-    y = []; xs = [Decimal(0)] * (n - 1); ys = [Decimal(0)] * (n - 1)     # the last inputs and outputs, newest first
-    for xn in (Decimal(repr(float(v))) for v in x):
-        yn = (b[0] * xn + sum(bk * xk for bk, xk in zip(b[1:], xs)) - sum(ak * yk for ak, yk in zip(a[1:], ys))) / a[0]
-        y.append(yn); xs = [xn] + xs[:-1]; ys = [yn] + ys[:-1]
-    return np.array([float(v) for v in y])
+    x = [Decimal(repr(float(v))) for v in x]
+    for b, a in filters:
+        n = max(len(b), len(a), 3)          # 3 numbers in each list, or 5 for the longer 96 kHz treble filter
+        b = [Decimal(repr(float(v))) for v in b] + [Decimal(0)] * (n - len(b))
+        a = [Decimal(repr(float(v))) for v in a] + [Decimal(0)] * (n - len(a))
+        y = []; xs = [Decimal(0)] * (n - 1); ys = [Decimal(0)] * (n - 1)     # the last inputs and outputs, newest first
+        for xn in x:
+            yn = (b[0] * xn + sum(bk * xk for bk, xk in zip(b[1:], xs)) - sum(ak * yk for ak, yk in zip(a[1:], ys))) / a[0]
+            y.append(yn); xs = [xn] + xs[:-1]; ys = [yn] + ys[:-1]
+        x = y
+    return np.array([float(v) for v in x])
 
 
 if __name__ == "__main__":
@@ -61,20 +81,22 @@ if __name__ == "__main__":
     short = rng.standard_normal(rate * 4) + 0.5
     print(f"{rate / 1000:g} kHz")
     print(f"{'filter':<28}{'largest pole':>14}{'impulse tail':>14}{'tones':>14}{'there and back':>16}{'5 minutes':>22}{'40 digits':>12}")
-    for name, (b0, a0) in FILTERS[rate].items():
-        for label, b, a in both_ways(name, b0, a0):
-            pole = np.abs(np.roots(a)).max()
+    for name, entry in FILTERS[rate].items():
+        for label, filters in both_ways(name, as_list(entry)):
+            pole = max(np.abs(np.roots(a)).max() for b, a in filters)
             impulse = np.zeros(rate * 30); impulse[0] = 1.0
-            h = lfilter(b, a, impulse); tail = np.abs(h[-rate:]).max() / np.abs(h).max()
-            gap = max(abs(tone_level(b, a, f0, rate) - dB(digital(b, a, float(f0), rate))) for f0 in tones)
-            back = lfilter(a, b, lfilter(b, a, noise))
-            there_and_back = np.abs(back - noise).max() / noise.std()
-            y = lfilter(b, a, long_run, axis=0)
+            h = run(filters, impulse); tail = np.abs(h[-rate:]).max() / np.abs(h).max()
+            gap = max(abs(tone_level(filters, f0, rate) - sum(dB(digital(b, a, float(f0), rate)) for b, a in filters)) for f0 in tones)
+            there_and_back = "no inverse"
+            if len(filters) == 1:
+                (b, a), = filters
+                there_and_back = f"{np.abs(lfilter(a, b, lfilter(b, a, noise)) - noise).max() / noise.std():.1e}"
+            y = run(filters, long_run)
             spread = [y[rate * 60 * k:rate * 60 * (k + 1)].std() for k in range(1, 5)]
             finite = np.isfinite(y).all(); del y
-            exact = with_40_digits(b, a, short)
-            digits = np.abs(lfilter(b, a, short) - exact).max() / exact.std()
-            print(f"{label:<28}{pole:>14.9f}{tail:>14.1e}{gap:>11.1e} dB{there_and_back:>16.1e}"
+            exact = with_40_digits(filters, short)
+            digits = np.abs(run(filters, short) - exact).max() / exact.std()
+            print(f"{label:<28}{pole:>14.9f}{tail:>14.1e}{gap:>11.1e} dB{there_and_back:>16}"
                   f"{('finite, ' if finite else 'NOT FINITE, ') + '%.3f' % (max(spread) / min(spread)):>22}{digits:>12.1e}")
 
     # the sample types a WAV reader gives, mono and stereo

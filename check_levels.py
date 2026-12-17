@@ -5,12 +5,16 @@ worst point is. Each level is taken against its own level at 1 kHz.
 A plus means the filter is above the curve. An inverse (b and a swapped) is off by the same
 amounts with the sign turned around.
 
+The XG-7001 filter is compared with the record's bass boost (search_xg7001.py's first_order),
+each at its own level, and its levels below 20 Hz are shown beside the boost's.
+
     python3 check_levels.py
 """
 import numpy as np
 from curves import (analog_bass, analog_treble, analog_riaa, analog_bass_doubled, digital, dB,
                     level_error, worst_by_region, region_name, dense_frequencies)
 from filters import FILTERS, OTHER_192K_TREBLE
+from search_xg7001 import first_order, chain
 
 
 def table(title, b, a, rate, analog):
@@ -29,6 +33,20 @@ def crossings(name, b, a, rate, analog):
     print(f"  {name}: off by more than 0.01 dB from {passes[0.01]}, 0.05 dB from {passes[0.05]}, 0.1 dB from {passes[0.1]}")
 
 
+def xg7001(title, filters, rate):
+    f = dense_frequencies(rate)
+    boost = first_order(rate)
+    error = chain(filters, f, rate) - dB(digital(*boost, f, rate))
+    print(f"\n{title}   [{chain(filters, 1000.0, rate):+.6f} dB at 1 kHz]")
+    print(f"  {'region':<20}{'lowest':>11}{'highest':>11}{'worst':>11}   at")
+    for low, high, lowest, highest, worst, where in worst_by_region(f, error, rate):
+        print(f"  {region_name(low, high):<20}{lowest:>+11.5f}{highest:>+11.5f}{worst:>+11.5f}   {where:,.0f} Hz")
+    print(f"  {'below 20 Hz':<20}{'boost':>11}{'filter':>11}{'difference':>11}")
+    for q in (3.0, 4.5, 5.0, 7.0, 9.0, 9.5, 12.0, 15.0, 18.0, 20.0):
+        was, now = dB(digital(*boost, q, rate)), chain(filters, q, rate)
+        print(f"  {f'{q:g} Hz':<20}{was:>+11.3f}{now:>+11.3f}{now - was:>+11.3f}")
+
+
 if __name__ == "__main__":
     for rate, set_ in FILTERS.items():
         k = f"{rate / 1000:g} kHz"
@@ -40,6 +58,7 @@ if __name__ == "__main__":
               np.polymul(bt, bb), np.polymul(at, ab), rate, analog_riaa)
         table(f"{k} Ortofon filter, against the bass part with both turnovers doubled",
               *set_["ortofon_flokason"], rate, analog_bass_doubled)
+        xg7001(f"{k} XG-7001 filter, against the record's bass boost", set_["xg7001"], rate)
 
     print("\n" + "=" * 78 + "\nWhere each treble filter leaves the analog curve\n" + "=" * 78)
     for rate, set_ in FILTERS.items():
